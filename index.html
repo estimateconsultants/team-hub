@@ -151,13 +151,16 @@
 <main id="home">
   <span class="eyebrow">Employees only</span>
   <h1 id="greet">Good day. <em>Let's get to work.</em></h1>
-  <p class="lede">Every Estimate Consultants tool in one place. Sign in with your @estimateconsultants.com Google account.</p>
+  <p class="lede">Sign in with your @estimateconsultants.com Google account.</p>
 
   <h2>Apps</h2>
   <section class="apps" id="apps"></section>
 
   <h2>Quick links</h2>
   <section class="links" id="links"></section>
+
+  <h2>What clients see</h2>
+  <section class="links" id="sites"></section>
 
   <div class="tip">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M11 18h2"/></svg>
@@ -208,15 +211,13 @@
 
   var APPS = [
     { id: 'hub', name: 'Appraisals', icon: I.car, feature: true, url: APPRAISAL,
-      desc: 'Every file, page by page: what needs you, new clients, values and comps, Report Review, notes, actions, emails and documents. Works on your phone.' },
-    { id: 'appraisals', name: 'Appraisals (classic panel)', icon: I.car, url: APPRAISAL + '?app=classic',
-      desc: 'The older full panel: photos, exhibits, receipts, money, calendar and settings.' },
+      desc: 'Every client file: its stage, the appraisal, documents, messages and payments. Works on your phone.' },
     { id: 'shops', name: 'Shop Office', icon: I.shop, url: SHOPS,
-      desc: 'Body shop claims, shop directory, discounts, stage updates and shop invoices.' },
+      desc: 'Body shop claims, the shop directory, discounts, stage updates and shop invoices.' },
     { id: 'receipts', name: 'Receipts', icon: I.rcpt, url: APPRAISAL + '?app=receipts',
       desc: 'Scan, review and file business receipts.' },
     { id: 'calculators', name: 'Calculator Uses', icon: I.chart, url: CALCS,
-      desc: 'Every use of the website calculators, with notice emails and the follow-up email settings.' }
+      desc: 'Every use of the website calculators, the notice emails and the follow-up email settings.' }
   ];
 
   var LINKS = [
@@ -224,7 +225,16 @@
     { name: 'Wave', sub: 'Invoices & payments', icon: I.wave, url: 'https://next.waveapps.com/' },
     { name: 'Google Drive', sub: 'Client folders', icon: I.drive, url: 'https://drive.google.com/drive/my-drive' },
     { name: 'Calendar', sub: 'Google Calendar', icon: I.cal, url: 'https://calendar.google.com/' },
-    { name: 'Gmail', sub: 'Company inbox', icon: I.mail, url: 'https://mail.google.com/' }
+    { name: 'Gmail', sub: 'Company inbox', icon: I.mail, url: 'https://mail.google.com/' },
+    { name: 'Stripe', sub: 'Card payments', icon: I.wave, url: 'https://dashboard.stripe.com/payments' }
+  ];
+
+  // What clients, firms and shops see. Each opens in its own tab.
+  var SITES = [
+    { name: 'Website', sub: 'estimateconsultants.com', icon: I.globe, url: 'https://www.estimateconsultants.com/' },
+    { name: 'Client portal', sub: 'Where clients start and follow their file', icon: I.door, url: 'https://appraisals.estimateconsultants.com/' },
+    { name: 'Partner firms', sub: 'Where law firms send and track vehicles', icon: I.pen, url: 'https://partners.estimateconsultants.com/' },
+    { name: 'Shop portal', sub: 'Where body shops send claims', icon: I.shop, url: 'https://portal.estimateconsultants.com/' }
   ];
 
   // ------------------------------------------------------------------
@@ -243,6 +253,11 @@
   }).join('');
 
   $('links').innerHTML = LINKS.map(function (l) {
+    return '<a class="link" href="' + l.url + '" target="_blank" rel="noopener"><span class="li">' + l.icon + '</span>' +
+      '<span>' + l.name + '<small>' + l.sub + '</small></span>' + I.ext + '</a>';
+  }).join('');
+
+  $('sites').innerHTML = SITES.map(function (l) {
     return '<a class="link" href="' + l.url + '" target="_blank" rel="noopener"><span class="li">' + l.icon + '</span>' +
       '<span>' + l.name + '<small>' + l.sub + '</small></span>' + I.ext + '</a>';
   }).join('');
@@ -323,6 +338,7 @@
 
   // Start where the link points (#appraisals etc.), else on Home.
   var start = (location.hash || '').slice(1);
+  if (start === 'appraisals') start = 'hub';   // the classic panel is gone; its old link opens Appraisals
   if (appById(start)) open(start, false);
 
   // ---- install button (Chrome / Edge / Android) ----
