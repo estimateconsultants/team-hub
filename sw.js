@@ -1,7 +1,7 @@
 // Network-first: always loads the newest version when online; falls back to the saved copy offline.
 // The apps themselves load live from Google every time, so nothing on a device ever needs updating.
-const CACHE = 'ec-team-shell';
-const SHELL = ['/', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/favicon.png'];
+const CACHE = 'ec-team-shell-2';
+const SHELL = ['/manifest.webmanifest', '/icons/icon-192.png', '/icons/favicon.png'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); });
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
